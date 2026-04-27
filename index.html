@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student CRUD Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>📚 Student Management System</h1>
+        <p>Manage and track student information with ease</p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="content">
+        <!-- Form Section -->
+        <div class="form-section">
+          <div id="message"></div>
+
+          <h2 id="formTitle">Add New Student</h2>
+
+          <form id="studentForm">
+            <div class="form-group">
+              <label for="studentId">Student ID *</label>
+              <input
+                type="text"
+                id="studentId"
+                placeholder="e.g., STU001"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input
+                type="text"
+                id="fullName"
+                placeholder="Enter full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="email@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input
+                type="tel"
+                id="phone"
+                placeholder="10-digit phone number"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="course">Course *</label>
+              <input
+                type="text"
+                id="course"
+                placeholder="e.g., Computer Science"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="semester">Semester *</label>
+              <select id="semester" required>
+                <option value="">Select Semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address *</label>
+              <textarea id="address" placeholder="Enter address" required></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="submit" class="btn btn-submit" id="submitBtn">
+                Add Student
+              </button>
+              <button type="button" class="btn btn-clear" id="clearBtn">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="🔍 Search by Student ID, Name, Email, Phone, or Course..."
+            />
+          </div>
+
+          <div class="table-wrapper">
+            <table id="studentsTable">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Course</th>
+                  <th>Semester</th>
+                  <th>Address</th>
+                  <th>Date Added</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: 20px; color: #999;">
+                    Loading students...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- App Scripts -->
+    <script src="supabase.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
